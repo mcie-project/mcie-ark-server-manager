@@ -1,0 +1,42 @@
+name: Construire l'ISO
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dépendances
+        run: sudo apt-get update && sudo apt-get install -y xorriso cpio gzip curl
+
+      - name: Vérifications
+        run: |
+          bash -n install.sh iso/build-iso.sh iso/mcie-firstboot.sh
+          sh -n iso/d-i/mcie-ask.sh
+          python3 -m py_compile panel/app.py
+
+      - name: Construction de l'ISO
+        run: ./iso/build-iso.sh
+
+      - name: Artefact (si lancé à la main)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcie-ark-server-manager-iso
+          path: dist/*
+          retention-days: 7
+
+      - name: Publication dans Releases (tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body_path: docs/RELEASE.md

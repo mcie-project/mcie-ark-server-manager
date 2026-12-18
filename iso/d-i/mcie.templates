@@ -1,0 +1,62 @@
+Template: mcie/welcome
+Type: note
+Description: Bienvenue dans MCIE ARK Server Manager
+ Ce support installe Debian 13 puis, au premier démarrage, un serveur
+ ARK: Survival Evolved avec son panneau web de configuration.
+ .
+ Configuration matérielle :
+  - Processeur 64 bits, 2 cœurs minimum (4 conseillés)
+  - Disque 40 Go minimum (60 Go conseillés, SSD de préférence)
+  - Connexion Internet : le serveur ARK (environ 18 Go) est téléchargé
+    au premier démarrage
+  - Mémoire : dépend de la carte et du nombre de joueurs (écran suivant)
+ .
+ Plateformes : PC Steam et PC Epic Games (cross-play). Xbox, PlayStation
+ et Switch ne peuvent pas rejoindre un serveur ARK: Survival Evolved sous
+ Linux.
+
+Template: mcie/players
+Type: select
+Choices: 5, 10, 20, 30, 40, 50, 70, 100
+Default: 30
+Description: Nombre de joueurs connectés en même temps :
+ Chaque joueur connecté consomme en moyenne 50 à 150 Mo de mémoire (RAM)
+ en plus de la carte. Le calcul des besoins est affiché à l'écran suivant.
+ Ce nombre pourra être modifié plus tard dans le panneau web.
+
+Template: mcie/map
+Type: select
+Choices-C: TheIsland, TheCenter, ScorchedEarth_P, Ragnarok, Aberration_P, Extinction, Valguero_P, Genesis, CrystalIsles, Gen2, LostIsland, Fjordur
+Choices: The Island (4.5 Go), The Center (4 Go), Scorched Earth (4 Go), Ragnarok (5 Go), Aberration (4 Go), Extinction (4 Go), Valguero (4 Go), Genesis partie 1 (6 Go), Crystal Isles (6.5 Go), Genesis partie 2 (12.5 Go), Lost Island (7 Go), Fjordur (5 Go)
+Default: TheIsland
+Description: Carte du serveur :
+ Entre parenthèses : mémoire occupée par la carte seule, sans joueur.
+ Toutes les cartes officielles sont incluses gratuitement dans le serveur.
+
+Template: mcie/requirements
+Type: note
+Description: Configuration nécessaire pour ${PLAYERS} joueurs sur ${MAPNAME}
+ Calcul de la mémoire (RAM) :
+  carte ${MAPNAME}                    ${BASE} Go
+  ${PLAYERS} joueurs × 100 à 150 Mo         ${PMIN} à ${PMAX} Go
+  système Debian 13                   1 Go
+ .
+ MINIMUM pour lancer le jeu : ${RAMMIN} Go
+ CONSEILLÉ (+25 % de marge)  : ${RAMREC} Go (barrette de ${RAMSTD} Go)
+ .
+ Cette machine : ${RAMHAVE} Go de RAM, ${CPUS} cœur(s).
+ ${VERDICT}
+ .
+ La mémoire augmente au fil des semaines (bases, créatures apprivoisées)
+ et chaque mod ajoute environ 300 Mo : gardez de la marge.
+
+Template: mcie/lowram
+Type: boolean
+Default: false
+Description: Mémoire insuffisante : continuer quand même ?
+ Cette machine a ${RAMHAVE} Go de RAM alors que ${RAMMIN} Go sont nécessaires
+ au minimum pour ${PLAYERS} joueurs sur ${MAPNAME}.
+ .
+ Choisissez « Non » pour revenir au choix du nombre de joueurs.
+ Choisissez « Oui » pour continuer : un fichier d'échange (swap) sera
+ proposé au premier démarrage, mais le jeu risque d'être lent.
