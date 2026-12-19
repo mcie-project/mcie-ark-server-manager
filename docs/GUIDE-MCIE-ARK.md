@@ -97,10 +97,10 @@ Pour réunir PC, Xbox et PS5, il faut le remaster **ARK: Survival Ascended** (le
 
 ## 4. Créer la clé USB
 
-1. Récupérez `mcie-ark-server-manager-1.0.1-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
+1. Récupérez `mcie-ark-server-manager-1.0.2-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
 2. Copiez-le sur une clé USB de 2 Go ou plus. **Le contenu de la clé sera effacé.**
    - Sous Windows : [Rufus](https://rufus.ie), en mode **DD** si Rufus le demande, ou balenaEtcher.
-   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.1-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.2-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. Démarrez le serveur sur la clé (touche F12, F11, F8 ou Échap selon la carte mère). L'ISO démarre en BIOS comme en UEFI.
 
 ---
@@ -182,23 +182,21 @@ Pour rejoindre le serveur depuis le jeu : *Rejoindre ARK* → filtre *Non offici
 
 ## 9. Installer sans l'ISO / construire l'ISO
 
-**Sur une Debian 13 existante :**
+**Sur une Debian 13 existante** (fichier `telechargements/mcie-ark-server-manager-1.0.2-debian13.zip` du dépôt ou de la Release) :
 ```bash
-git clone https://github.com/mcie-project/mcie-ark-server-manager.git
-cd mcie-ark-server-manager
-sudo ./install.sh --with-ark --players 30 --map TheIsland --start
+unzip mcie-ark-server-manager-1.0.2-debian13.zip && cd mcie-ark-server-manager-1.0.2
+sudo sh install.sh --with-ark --players 30 --map TheIsland --start
 ```
-Relancer `sudo ./install.sh` plus tard **met à jour** le panneau. La configuration, les mots de passe et les sauvegardes sont conservés.
+Relancer `sudo sh install.sh` plus tard **met à jour** le panneau. La configuration, les mots de passe et les sauvegardes sont conservés.
 
-**Construire l'ISO** (sur Debian ou Ubuntu) :
+**Construire l'ISO** (sur Debian, Ubuntu ou WSL) :
 ```bash
-sudo apt install xorriso cpio gzip curl
-./iso/build-iso.sh            # télécharge et vérifie la netinst Debian 13 officielle
-# ou : ./iso/build-iso.sh /chemin/debian-13.x.x-amd64-netinst.iso
+sudo apt-get install xorriso cpio gzip curl
+bash iso/construire-iso.sh debian-13.X.0-amd64-netinst.iso   # ou sans argument : téléchargement automatique
 ```
-L'ISO est créée dans `dist/`. GitHub la construit et la publie aussi automatiquement dans *Releases* (voir `PUBLIER.md`).
+L'ISO est créée dans `dist/`, avec son `.sha256` et un journal. GitHub la construit aussi à chaque étiquette `v*` et la joint à la Release.
 
----
+**Publier sur GitHub** : comme pour MCIE Mail et MCIE Server, avec `publier/publier-github.bat` (Windows) ou `publier/publier-github.sh` (Linux). Voir `PUBLIER.md`.
 
 ## 10. Emplacements et commandes utiles
 

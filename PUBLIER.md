@@ -1,40 +1,33 @@
-# Publier le dépôt et la release ISO
+# Publier MCIE ARK Server Manager sur GitHub
 
-L'ISO (environ 800 Mo) n'est pas stockée dans le dépôt : chaque fichier du dépôt fait moins de 25 Mo. **GitHub construit l'ISO lui-même** et la publie dans *Releases*, avec tout le nécessaire :
+Même méthode que **MCIE Mail** et **MCIE Server** : Git seulement, connexion GitHub par le navigateur.
 
-| Fichier de la release | Rôle |
-|---|---|
-| `mcie-ark-server-manager-<version>-debian13-amd64.iso` + `.sha256` | ISO Debian 13 avec la solution intégrée |
-| `mcie-ark-server-manager-<version>.tar.gz` + `.sha256` | La solution seule, pour une Debian 13 existante |
-| `GUIDE-MCIE-ARK.md` | Guide complet |
+## Ce qu'il faut
+- **Git pour Windows** (https://git-scm.com/download/win), ou `sudo apt install git` sous Linux.
+- Le dépôt https://github.com/mcie-project/mcie-ark-server-manager. S'il n'existe pas, créez-le sur https://github.com/new : propriétaire `mcie-project`, nom `mcie-ark-server-manager`, **Public**, **sans** README ni licence.
+- Le zip du dépôt : `MCIE-ARK-Server-Manager-1.0.2-Debian13-depot-github-final.zip`.
 
-## Sous Windows
+## Windows
+1. Mettez le zip dans le dossier `publier\`, à côté de `publier-github.bat` (ou dans le dossier juste au-dessus).
+2. Double-cliquez sur **`publier-github.bat`**. Vous pouvez aussi glisser le zip sur ce fichier.
+3. Au premier envoi, la **connexion GitHub s'ouvre dans le navigateur** (Git Credential Manager) : connectez-vous avec le compte `mcie-project`. Une connexion Google fonctionne.
+4. Le script envoie le contenu du zip dans un nouveau commit, puis l'étiquette `v1.0.2`.
 
-1. Installez **Git pour Windows** si ce n'est pas déjà fait : https://git-scm.com/download/win (options par défaut).
-2. Dézippez l'archive du dépôt. Gardez bien le dossier caché `.git`.
-3. **Double-cliquez sur `publier.bat`.**
-   - Au premier lancement, le script demande votre nom et votre e-mail GitHub.
-   - Une fenêtre de connexion GitHub s'ouvre ensuite : connectez-vous avec le compte `mcie-project`.
-4. Le script envoie le dépôt et crée le tag de version. La page *Actions* s'ouvre toute seule : l'ISO y est construite, puis la release apparaît dans *Releases*.
-
-Si le dépôt GitHub contient déjà des fichiers déposés autrement, ouvrez une invite de commandes dans le dossier et tapez `publier.bat -Force`.
-
-## Sous Linux (ou Git Bash)
-
-```bash
-./publier.sh
+## Linux
 ```
+sh publier/publier-github.sh MCIE-ARK-Server-Manager-1.0.2-Debian13-depot-github-final.zip
+```
+Git demande l'utilisateur et un jeton d'accès (« Personal access token », cases `repo` et `workflow`). Le script ne stocke rien.
 
-Le script envoie la branche `main` vers `https://github.com/mcie-project/mcie-ark-server-manager` puis crée le tag `v<version>`. Ce tag déclenche le workflow **« ISO et release »**. Suivez-le dans l'onglet *Actions* : comptez 15 à 25 minutes, après quoi la release apparaît dans *Releases*.
+## Ensuite : l'ISO et la Release
+L'étiquette `v1.0.2` lance le workflow **ISO** : https://github.com/mcie-project/mcie-ark-server-manager/actions (15 à 25 minutes).
+La Release « MCIE ARK Server Manager v1.0.2 pour Debian 13 » est alors créée toute seule, avec :
+- l'ISO `mcie-ark-server-manager-1.0.2-debian13-amd64.iso` et son `.sha256` ;
+- les fichiers de `telechargements/` : application, documentation PDF/HTML, kit ISO, `SHA256SUMS`.
 
-Si le dépôt GitHub contient déjà des fichiers déposés autrement (par exemple téléversés depuis le site), lancez `./publier.sh --force` pour les remplacer par cette version.
+Si la construction échoue, le journal est affiché à l'étape « Journal de construction » du workflow.
 
 ## Nouvelle version
-
-1. Changez `VERSION="…"` dans `install.sh`.
-2. Faites un commit : `git commit -am "Version x.y.z"`.
-3. Lancez `publier.bat` (Windows) ou `./publier.sh` (Linux).
-
-## Sans le script
-
-Dans l'onglet *Actions*, choisissez « ISO et release » puis *Run workflow* : l'ISO est fournie en artefact (téléchargeable 7 jours). Vous pouvez aussi créer une release depuis l'interface GitHub avec un tag `v1.0.1` : le workflow se déclenche de la même façon.
+1. Changez `VERSION="…"` dans `mcie-ark-server-manager/install.sh` et dans `mcie-ark-server-manager/panel/app.py`.
+2. Ajoutez la version dans `CHANGELOG.md` et un fichier `RELEASE-vX.Y.Z.md`.
+3. Lancez `bash scripts/construire-telechargements.sh`, puis faites le zip du dépôt et publiez-le comme ci-dessus.

@@ -3,17 +3,18 @@
 #  MCIE ARK Server Manager — installation / mise à jour sur Debian 13 (Trixie)
 #  https://github.com/mcie-project/mcie-ark-server-manager
 #
-#  sudo ./install.sh                       # panneau seul (installation ou mise à jour)
-#  sudo ./install.sh --with-ark            # panneau + SteamCMD + serveur ARK (~18 Go)
-#  sudo ./install.sh --with-ark --players 30 --map TheIsland
+#  sudo sh install.sh                       # panneau seul (installation ou mise à jour)
+#  sudo sh install.sh --with-ark            # panneau + SteamCMD + serveur ARK (~18 Go)
+#  sudo sh install.sh --with-ark --players 30 --map TheIsland
 #
 #  Relancer le script met toujours à jour une installation existante
 #  (configuration, mot de passe et sauvegardes conservés).
 # ============================================================================
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"   # « sudo sh install.sh » fonctionne aussi
 set -euo pipefail
 
 PRODUCT="MCIE ARK Server Manager"
-VERSION="1.0.1"
+VERSION="1.0.2"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-ark-server-manager
 CONF_DIR=/etc/mcie-ark
@@ -48,7 +49,7 @@ ok()   { echo "  ${c_ok}✔${c_0} $*"; }
 warn() { echo "  ${c_warn}⚠${c_0} $*"; }
 die()  { echo "  ${c_err}✖ $*${c_0}" >&2; exit 1; }
 
-[[ $EUID -eq 0 ]] || die "Lancez ce script en root : sudo ./install.sh"
+[[ $EUID -eq 0 ]] || die "Lancez ce script en root : sudo sh install.sh"
 [[ "$(dpkg --print-architecture)" == "amd64" ]] || die "Seule l'architecture amd64 (64 bits) est prise en charge par le serveur ARK."
 . /etc/os-release
 if [[ "${ID:-}" != "debian" || "${VERSION_ID:-}" != "13" ]]; then
@@ -197,7 +198,7 @@ if [[ $WITH_ARK -eq 1 ]]; then
     warn "Tentative $attempt échouée, nouvel essai…"; sleep 5
   done
   [[ -x $ARK_DIR/ShooterGame/Binaries/Linux/ShooterGameServer ]] || \
-    die "Le téléchargement a échoué. Relancez : sudo ./install.sh --with-ark (ou le bouton « Mettre à jour » du panneau)"
+    die "Le téléchargement a échoué. Relancez : sudo sh install.sh --with-ark (ou le bouton « Mettre à jour » du panneau)"
   ok "serveur ARK installé dans $ARK_DIR"
 fi
 
