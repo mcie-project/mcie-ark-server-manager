@@ -47,7 +47,8 @@ iso/mcie-firstboot.*       assistant du premier démarrage
 artwork/                   fond d'écran, menus de démarrage, bandeau (illustration originale)
 scripts/make-artwork.py    génération de l'illustration
 docs/GUIDE.md              guide complet
-publier.sh, PUBLIER.md     publication sur GitHub et création de la release ISO
+publier.bat, publier.ps1     publication sous Windows (double-clic)
+publier.sh, PUBLIER.md     publication sous Linux, mode d'emploi
 .github/workflows/         construction automatique de l'ISO et publication dans Releases
 ```
 

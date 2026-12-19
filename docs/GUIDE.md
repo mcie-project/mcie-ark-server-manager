@@ -97,10 +97,10 @@ Pour réunir PC, Xbox et PS5, il faut le remaster **ARK: Survival Ascended** (le
 
 ## 4. Créer la clé USB
 
-1. Récupérez `mcie-ark-server-manager-1.0.0-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
+1. Récupérez `mcie-ark-server-manager-1.0.1-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
 2. Copiez-le sur une clé USB de 2 Go ou plus. **Le contenu de la clé sera effacé.**
    - Sous Windows : [Rufus](https://rufus.ie), en mode **DD** si Rufus le demande, ou balenaEtcher.
-   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.0-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.1-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. Démarrez le serveur sur la clé (touche F12, F11, F8 ou Échap selon la carte mère). L'ISO démarre en BIOS comme en UEFI.
 
 ---

@@ -1,7 +1,7 @@
 name: ISO et release
 
 # Construit l'ISO Debian 13 et publie une release complète.
-#  - à chaque tag « v* » (ex. v1.0.0) : release GitHub avec l'ISO et tout le nécessaire ;
+#  - à chaque tag « v* » (ex. v1.0.1) : release GitHub avec l'ISO et tout le nécessaire ;
 #  - à la main (onglet Actions → « Run workflow ») : ISO disponible en artefact.
 
 on:
