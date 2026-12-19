@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 1.0.6
+- ISO : configuration réseau manuelle obligatoire pendant l'installation (adresse IP fixe, masque, passerelle et DNS demandés ; DHCP désactivé). Un serveur de jeu garde ainsi toujours la même adresse pour les redirections de ports.
+- Premier démarrage : l'assistant affiche la configuration réseau (carte, adresse, passerelle, DNS) et permet de la modifier ; sans Internet, il propose « Modifier la configuration réseau ».
+- Guide : étape « Réseau » de l'installation (valeurs à saisir, exemples Freebox et routeur TP-Link).
+
+## 1.0.5
+- Nom du serveur et nombre de joueurs toujours appliqués : SessionName et MaxPlayers lus dans GameUserSettings.ini et passés sur la ligne de commande à chaque démarrage.
+- Réglages enregistrés pendant que le serveur tourne : conservés et réappliqués juste avant le prochain démarrage (ARK réécrit GameUserSettings.ini en s'arrêtant). Nouveau service ExecStartPre (--prepare-start).
+- Adresse d'écoute (MultiHome) fixée sur l'adresse principale de la machine : le serveur n'apparaît plus en double dans la liste LAN.
+- Guide : dépannage « délai dépassé » en ligne (redirections de ports Freebox + routeur TP-Link, NAT loopback, IPv4 fullstack).
+
 ## 1.0.4
 - Panneau web sur un port propre à chaque projet : 9090/TCP (au lieu de 8090). La mise à jour d'une installation existante (`sudo sh install.sh`) applique le nouveau port automatiquement.
 

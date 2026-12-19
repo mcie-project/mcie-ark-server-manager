@@ -14,7 +14,7 @@
 set -euo pipefail
 
 PRODUCT="MCIE ARK Server Manager"
-VERSION="1.0.4"
+VERSION="1.0.6"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-ark-server-manager
 CONF_DIR=/etc/mcie-ark
@@ -264,6 +264,11 @@ Wants=network-online.target
 Type=simple
 User=$ARK_USER
 Group=$ARK_USER
+Environment=MCIE_ARK_CONF=$CONF_DIR/panel.json
+Environment=MCIE_ARK_DATA=$DATA_DIR
+# avant chaque démarrage : réapplique les réglages du panneau (ARK réécrit ses fichiers à l'arrêt)
+# et passe le nom, le nombre de joueurs et l'adresse d'écoute sur la ligne de commande
+ExecStartPre=/usr/bin/python3 $APP_DIR/app.py --prepare-start
 ExecStart=$DATA_DIR/start.sh
 LimitNOFILE=100000
 Restart=on-failure

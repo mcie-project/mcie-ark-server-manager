@@ -499,7 +499,7 @@ function launchHtml(){
     ${r('Identifiant du cluster','Le même sur chaque serveur du cluster.',inp('clusterId','text','ex. mciecluster'))}
     ${r('Dossier partagé du cluster','Dossier commun à tous les serveurs du cluster.',inp('clusterDir','text','/home/ark/cluster'))}
     ${r('Transferts sans filtrage','-NoTransferFromFiltering',chk('noTransferFromFiltering'))}</div>
-  <div class="group"><h2>Commande générée</h2><div class="row wide"><pre class="log" id="cmdPreview"></pre></div>
+  <div class="group"><h2>Commande générée</h2><div class="row wide"><pre class="log" id="cmdPreview"></pre><p class="hint">Au démarrage, le panneau ajoute automatiquement le nom du serveur (SessionName), le nombre de joueurs (MaxPlayers) et l'adresse d'écoute de la machine (MultiHome) : ils sont donc toujours appliqués.</p></div>
     <div class="row wide"><div class="help" id="portsHelp"></div></div>
     ${online?`<div class="row wide"><div class="btns"><button class="primary" onclick="saveLaunch(false)">Enregistrer le lancement</button><button onclick="saveLaunch(true)">Enregistrer et redémarrer</button></div></div>`:''}</div>`;
 }
@@ -691,7 +691,7 @@ async function load(){
   }catch(e){
     online=false;
     $('#srvPill').textContent='Mode hors ligne'; $('#srvPill').className='pill';
-    $('#verInfo').textContent='MCIE ARK Server Manager 1.0.4 — hors ligne';
+    $('#verInfo').textContent='MCIE ARK Server Manager 1.0.6 — hors ligne';
     if(location.protocol.startsWith('http')) toast('Impossible de joindre l\'API : '+e.message,'err');
   }
   render(); setDirty(false); refreshStatus();
@@ -701,7 +701,7 @@ async function save(restart){
   if(!online) return;
   if(!getIni(model.gus,SS,'ServerAdminPassword')) toast('Conseil : définissez un mot de passe administrateur (onglet Général) pour la console RCON et l\'arrêt propre.');
   const running=status&&['active','activating'].includes(status.state);
-  if(!restart && running && !confirm('Le serveur est en marche. ARK réécrit GameUserSettings.ini lorsqu\'il s\'arrête : vos changements pourraient être perdus.\n\nConseil : utilisez plutôt « Enregistrer et redémarrer ».\n\nEnregistrer quand même ?')) return;
+  if(!restart && running && !confirm('Le serveur est en marche : vos changements seront appliqués au prochain démarrage (bouton Redémarrer).\n\nPour les appliquer tout de suite, utilisez « Enregistrer et redémarrer ».\n\nEnregistrer maintenant ?')) return;
   try{
     if(curTab==='files'){model.gus=parseIni($('#rawGus').value);model.game=parseIni($('#rawGame').value);}
     await api('/api/launch',{launch,args:buildArgs()});

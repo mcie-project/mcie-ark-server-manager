@@ -97,10 +97,10 @@ Pour réunir PC, Xbox et PS5, il faut le remaster **ARK: Survival Ascended** (le
 
 ## 4. Créer la clé USB
 
-1. Récupérez `mcie-ark-server-manager-1.0.4-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
+1. Récupérez `mcie-ark-server-manager-1.0.6-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
 2. Copiez-le sur une clé USB de 2 Go ou plus. **Le contenu de la clé sera effacé.**
    - Sous Windows : [Rufus](https://rufus.ie), en mode **DD** si Rufus le demande, ou balenaEtcher.
-   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.4-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.6-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. Démarrez le serveur sur la clé (touche F12, F11, F8 ou Échap selon la carte mère). L'ISO démarre en BIOS comme en UEFI.
 
 ---
@@ -109,7 +109,7 @@ Pour réunir PC, Xbox et PS5, il faut le remaster **ARK: Survival Ascended** (le
 
 1. **Menu de démarrage** : choisissez « Installer MCIE ARK Server Manager (graphique) ».
 2. Langue et fuseau horaire sont préréglés en français. Clavier : pendant l'installation, la disposition du clavier est demandée avec **Français (AZERTY)** déjà sélectionné : appuyez sur Entrée pour garder l'AZERTY, ou choisissez la disposition du clavier de votre ordinateur (Belge, Suisse romande, Canadien français, QWERTY…). Ce choix est appliqué au système installé, et l'assistant du premier démarrage le vérifie avant de demander les mots de passe (test et changement possibles).
-3. **Réseau** : le nom de machine proposé est `mcie-ark`. Branchez un câble réseau de préférence.
+3. **Réseau** : le nom de machine proposé est `mcie-ark`. Branchez un câble réseau de préférence. La configuration réseau est **manuelle (obligatoire)**. L'installeur ne prend pas d'adresse automatique (DHCP) : il vous demande, l'un après l'autre, l'**adresse IP fixe** du serveur (par exemple `192.168.0.20`), le **masque** (`255.255.255.0` pour un réseau en 192.168.0.x), la **passerelle** (l'adresse de votre box ou de votre routeur, par exemple `192.168.0.254` pour un routeur TP-Link, `192.168.1.254` pour une Freebox seule) et le ou les **serveurs DNS** (l'adresse de la box, ou `1.1.1.1`). Choisissez une adresse **libre et hors de la plage DHCP** du routeur. Un serveur de jeu doit toujours garder la même adresse, sinon les redirections de ports cessent de fonctionner. Si une valeur est fausse, l'installeur ne pourra pas télécharger les paquets : revenez en arrière et corrigez-la. Au premier démarrage, l'assistant affiche la configuration réseau et permet de la **modifier**.
 4. **Mots de passe** : l'installeur demande le mot de passe `root` puis crée votre compte utilisateur.
 5. **Écrans MCIE**, avant le partitionnement :
    - **Bienvenue** : rappel de la configuration matérielle et des plateformes compatibles.
@@ -182,9 +182,9 @@ Pour rejoindre le serveur depuis le jeu : *Rejoindre ARK* → filtre *Non offici
 
 ## 9. Installer sans l'ISO / construire l'ISO
 
-**Sur une Debian 13 existante** (fichier `telechargements/mcie-ark-server-manager-1.0.4-debian13.zip` du dépôt ou de la Release) :
+**Sur une Debian 13 existante** (fichier `telechargements/mcie-ark-server-manager-1.0.6-debian13.zip` du dépôt ou de la Release) :
 ```bash
-unzip mcie-ark-server-manager-1.0.4-debian13.zip && cd mcie-ark-server-manager-1.0.4
+unzip mcie-ark-server-manager-1.0.6-debian13.zip && cd mcie-ark-server-manager-1.0.6
 sudo sh install.sh --with-ark --players 30 --map TheIsland --start
 ```
 Relancer `sudo sh install.sh` plus tard **met à jour** le panneau. La configuration, les mots de passe et les sauvegardes sont conservés.
@@ -227,3 +227,23 @@ sudo -u ark MCIE_ARK_CONF=/etc/mcie-ark/panel.json MCIE_ARK_DATA=/var/lib/mcie-a
 | Mes réglages disparaissent | Ils ont été enregistrés pendant que le serveur tournait : utilisez « Enregistrer et redémarrer ». |
 | Les joueurs Epic ne voient pas le serveur | Activez « Cross-play PC Steam + Epic » et retirez tous les mods. |
 | Mise à jour d'ARK | Bouton « Mettre à jour » du tableau de bord, serveur arrêté. Le suivi se fait dans l'onglet Journaux. |
+
+## 12. Le serveur n'apparaît pas, apparaît en double ou « délai dépassé » en ligne
+
+**Le nom ou le nombre de joueurs n'est pas celui du panneau.** Utilisez **« Enregistrer et redémarrer »**. Si vous cliquez seulement sur « Enregistrer » pendant que le serveur tourne, les réglages sont appliqués au **prochain démarrage**. Depuis la version de décembre 2026, le panneau les réapplique automatiquement juste avant chaque démarrage, et passe le nom (SessionName) et le nombre de joueurs (MaxPlayers) sur la ligne de commande, car ARK réécrit ses fichiers en s'arrêtant.
+
+**Le serveur apparaît deux fois dans la liste LAN.** Le panneau fixe maintenant l'adresse d'écoute (MultiHome) sur l'adresse principale de la machine. Mettez à jour, puis redémarrez le serveur. Une seule entrée doit rester.
+
+**« Délai dépassé » en se connectant en ligne.** Dans presque tous les cas, le problème vient du réseau, pas du serveur :
+
+1. **Le serveur est-il démarré ?** Regardez le tableau de bord du panneau (port 9090) : l'état doit être « en marche » et le journal ne doit pas montrer d'erreur. ARK met de 2 à 5 minutes à démarrer.
+2. **Testez d'abord sur le réseau local**, avec l'adresse locale du serveur (par exemple 192.168.0.x). Si cela fonctionne en local, le serveur va bien et le problème vient des redirections de ports.
+3. **Ne testez pas l'adresse publique depuis votre propre réseau.** Beaucoup de box ne savent pas renvoyer vers l'intérieur une connexion faite à leur propre adresse publique (« NAT loopback » ou « hairpinning »). Le résultat est un « délai dépassé » alors que tout fonctionne. Testez depuis l'extérieur : un ami, ou votre PC en partage de connexion 4G ou 5G.
+4. **Redirigez les ports** 7777/UDP, 7778/UDP et 27015/UDP vers l'adresse locale du serveur.
+   - **Double routeur (Freebox + routeur TP-Link) :** il faut deux redirections. Sur la **Freebox**, redirigez ces ports vers l'**adresse WAN du TP-Link** ; une autre solution est de mettre le TP-Link en DMZ de la Freebox. Sur le **TP-Link** (192.168.0.254), dans *Transfert NAT › Serveurs virtuels*, redirigez les mêmes ports vers l'**adresse locale du serveur**.
+   - Donnez au serveur une **adresse fixe** : réservation DHCP sur le TP-Link.
+5. **Freebox en IP partagée (« IPv4 full-stack » désactivé) :** les redirections de ports ne fonctionnent pas. Dans l'espace abonné Free, demandez une **IPv4 fullstack** (gratuit), puis redémarrez la Freebox.
+6. **Connexion directe :** dans ARK, ouvrez la console (touche Tab) et tapez `open IP-PUBLIQUE:7777`, ou ajoutez le serveur en favori dans Steam (Affichage › Serveurs de jeu › Favoris › Ajouter, `IP-PUBLIQUE:27015`).
+7. **Pare-feu :** Debian n'en installe pas par défaut. Si vous en avez ajouté un, ouvrez les mêmes ports.
+
+Le portail de MCIE Dedicated Server Volume 1 (port 6090) affiche un **diagnostic réseau** : adresse locale, adresse publique et ports réellement ouverts par chaque serveur.

@@ -30,7 +30,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.4"
+VERSION = "1.0.6"
 PRODUCT = "MCIE ARK Server Manager"
 BASE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("MCIE_ARK_DATA", "/var/lib/mcie-ark"))
@@ -199,9 +199,48 @@ def load_launch():
     return json.loads(json.dumps(DEFAULT_LAUNCH))
 
 
+def local_ip():
+    """Adresse IPv4 principale de la machine (aucun paquet n'est envoyé)."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("192.0.2.1", 9))
+            return s.getsockname()[0]
+    except OSError:
+        return ""
+
+
+def effective_args(args):
+    """Arguments réellement passés au serveur.
+
+    ARK réécrit GameUserSettings.ini à chaque arrêt et peut ignorer certaines valeurs du
+    fichier : le nom (SessionName) et le nombre de joueurs (MaxPlayers) sont donc aussi
+    passés sur la ligne de commande, qui est prioritaire (comme le fait arkmanager).
+    L'adresse d'écoute (MultiHome) est fixée sur l'adresse principale de la machine pour
+    éviter que le serveur apparaisse en double dans la liste LAN.
+    """
+    args = list(args)
+    gus = read_text(cfg_dir() / FILES["gus"])
+    name = (ini_get(gus, "SessionName") or "").replace("?", "").replace('"', "").strip()
+    mp = (ini_get(gus, "MaxPlayers") or "").strip()
+    parts = args[0].split("?")
+    keep = [x for x in parts[1:] if x and not re.match(r"(?i)(SessionName|MaxPlayers)=", x)]
+    if name:
+        keep.append("SessionName=" + name)
+    if mp.isdigit() and int(mp) > 0:
+        keep.append("MaxPlayers=" + mp)
+    if not any(re.match(r"(?i)MultiHome=", x) for x in keep):
+        ip = local_ip()
+        if ip and not ip.startswith("127."):
+            keep.insert(1 if keep[:1] == ["listen"] else 0, "MultiHome=" + ip)
+            if not any(a.upper().startswith("-MULTIHOME=") for a in args):
+                args.append("-MULTIHOME=" + ip)
+    args[0] = "?".join([parts[0]] + keep)
+    return args
+
+
 def write_start_script(args):
     exe_dir = ark_dir() / "ShooterGame" / "Binaries" / "Linux"
-    cmd = "exec ./ShooterGameServer " + " ".join(shlex.quote(a) for a in args)
+    cmd = "exec ./ShooterGameServer " + " ".join(shlex.quote(a) for a in effective_args(args))
     script = (
         "#!/bin/sh\n"
         "# Généré par MCIE ARK Server Manager — modifiez plutôt l'onglet « Lancement » du panneau.\n"
@@ -305,12 +344,38 @@ def graceful_stop():
     return "arrêté"
 
 
-def write_configs(gus, game):
+PENDING = DATA / "en-attente"
+
+
+def write_configs(gus, game, pending=False):
+    """Écrit la configuration. Si le serveur tourne (pending=True), une copie est gardée :
+    ARK réécrit ses fichiers en s'arrêtant, la copie est réappliquée juste avant le
+    prochain démarrage (prepare_start)."""
     cfg_dir().mkdir(parents=True, exist_ok=True)
     backup = backup_configs()
     (cfg_dir() / FILES["gus"]).write_text(gus, "utf-8")
     (cfg_dir() / FILES["game"]).write_text(game, "utf-8")
+    if pending:
+        PENDING.mkdir(parents=True, exist_ok=True)
+        (PENDING / FILES["gus"]).write_text(gus, "utf-8")
+        (PENDING / FILES["game"]).write_text(game, "utf-8")
+    else:
+        shutil.rmtree(PENDING, ignore_errors=True)
     return backup
+
+
+def prepare_start():
+    """Lancé par systemd juste avant chaque démarrage (ExecStartPre)."""
+    applied = False
+    if PENDING.is_dir():
+        cfg_dir().mkdir(parents=True, exist_ok=True)
+        for name in FILES.values():
+            if (PENDING / name).exists():
+                shutil.copy2(PENDING / name, cfg_dir() / name)
+                applied = True
+        shutil.rmtree(PENDING, ignore_errors=True)
+    write_start_script(load_launch()["args"])
+    return applied
 
 
 def do_update():
@@ -448,8 +513,11 @@ class Handler(BaseHTTPRequestHandler):
                             raise RuntimeError("Fichiers enregistrés, mais démarrage impossible : " + out)
                         msg = "Enregistré et serveur " + ("redémarré" if was else "démarré")
                     else:
-                        backup = write_configs(gus, game)
-                        msg = "Enregistré"
+                        running = is_running()
+                        backup = write_configs(gus, game, pending=running)
+                        msg = ("Enregistré. Le serveur est en marche : les changements seront appliqués "
+                               "au prochain démarrage (bouton Redémarrer)." if running else "Enregistré")
+                    write_start_script(load_launch()["args"])
                 return self._send(200, {"ok": True, "message": msg, "backup": backup})
             if path == "/api/launch":
                 save_launch(body)
@@ -520,7 +588,14 @@ def main():
     ap.add_argument("--steamcmd")
     ap.add_argument("--port", type=int)
     ap.add_argument("--user")
+    ap.add_argument("--prepare-start", action="store_true",
+                    help="avant chaque démarrage : réapplique la configuration en attente et régénère start.sh")
     a = ap.parse_args()
+
+    if a.prepare_start:
+        applied = prepare_start()
+        print("Configuration en attente appliquée." if applied else "start.sh à jour.")
+        return
 
     if a.setup or a.set_password:
         for k, v in (("ark_dir", a.ark_dir), ("steamcmd", a.steamcmd), ("port", a.port), ("user", a.user)):
