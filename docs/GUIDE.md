@@ -196,7 +196,7 @@ sudo apt install xorriso cpio gzip curl
 ./iso/build-iso.sh            # télécharge et vérifie la netinst Debian 13 officielle
 # ou : ./iso/build-iso.sh /chemin/debian-13.x.x-amd64-netinst.iso
 ```
-L'ISO est créée dans `dist/`. Le dépôt GitHub la construit aussi automatiquement (onglet *Actions*). Pour une version, poussez un tag `v1.0.0` : l'ISO est alors publiée dans *Releases*.
+L'ISO est créée dans `dist/`. GitHub la construit et la publie aussi automatiquement dans *Releases* (voir `PUBLIER.md`).
 
 ---
 

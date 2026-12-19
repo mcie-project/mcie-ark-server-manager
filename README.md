@@ -33,7 +33,7 @@ sudo ./install.sh --with-ark --players 30 --map TheIsland --start
 ```
 Le panneau est ensuite accessible sur `http://<ip-du-serveur>:8090` (utilisateur `admin`).
 
-**Construire l'ISO :** `sudo apt install xorriso cpio gzip curl && ./iso/build-iso.sh`
+**Construire l'ISO :** `sudo apt install xorriso cpio gzip curl && ./iso/build-iso.sh`. Sinon, `./publier.sh` laisse GitHub la construire et la publier dans *Releases* (voir [PUBLIER.md](PUBLIER.md)).
 
 ## Contenu du dépôt
 
@@ -47,6 +47,7 @@ iso/mcie-firstboot.*       assistant du premier démarrage
 artwork/                   fond d'écran, menus de démarrage, bandeau (illustration originale)
 scripts/make-artwork.py    génération de l'illustration
 docs/GUIDE.md              guide complet
+publier.sh, PUBLIER.md     publication sur GitHub et création de la release ISO
 .github/workflows/         construction automatique de l'ISO et publication dans Releases
 ```
 
