@@ -160,7 +160,7 @@ if printf '%s\n' "$PW1" | "$SRC/install.sh" --with-ark --players "$PLAYERS" --ma
   systemctl disable mcie-firstboot.service >/dev/null 2>&1
   msg "Installation terminée !
 
-Panneau web :  http://$IP:8090
+Panneau web :  http://$IP:9090
 Utilisateur :  admin  (mot de passe choisi à l'instant)
 
 Mot de passe administrateur du jeu (commandes admin, RCON) :
@@ -170,7 +170,7 @@ Le serveur ARK démarre (2 à 5 minutes au premier lancement).
 
 À faire sur votre box : rediriger vers $IP les ports
   7777/UDP, 7778/UDP et 27015/UDP.
-Ne pas ouvrir 8090 (panneau) ni 27020 (RCON) sur Internet." 22
+Ne pas ouvrir 9090 (panneau) ni 27020 (RCON) sur Internet." 22
 else
   unset PW1 PW2
   msg "L'installation n'a pas pu se terminer.

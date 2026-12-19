@@ -14,7 +14,7 @@
 set -euo pipefail
 
 PRODUCT="MCIE ARK Server Manager"
-VERSION="1.0.3"
+VERSION="1.0.4"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-ark-server-manager
 CONF_DIR=/etc/mcie-ark
@@ -25,7 +25,7 @@ ARK_DIR=$ARK_HOME/arkserver
 SERVICE=ark-server
 PANEL_SERVICE=mcie-ark-panel
 
-WITH_ARK=0; PLAYERS=""; MAP=""; PORT=8090; PW_STDIN=0; START=0; ASSUME_YES=0
+WITH_ARK=0; PLAYERS=""; MAP=""; PORT=9090; PW_STDIN=0; START=0; ASSUME_YES=0
 
 usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
 while [[ $# -gt 0 ]]; do

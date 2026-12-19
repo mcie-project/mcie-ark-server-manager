@@ -30,7 +30,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 PRODUCT = "MCIE ARK Server Manager"
 BASE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("MCIE_ARK_DATA", "/var/lib/mcie-ark"))
@@ -42,7 +42,7 @@ FILES = {"gus": "GameUserSettings.ini", "game": "Game.ini"}
 
 DEFAULT_CONF = {
     "listen": "0.0.0.0",
-    "port": 8090,
+    "port": 9090,
     "user": "admin",
     "password_hash": "",
     "salt": "",

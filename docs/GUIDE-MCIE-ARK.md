@@ -12,7 +12,7 @@ Ce guide explique comment monter un serveur dédié **ARK: Survival Evolved** so
 |---|---|
 | **ISO MCIE ARK Server Manager** | Installe Debian 13 déjà préparé pour ARK (langue française, fuseau horaire ; clavier au choix, AZERTY français par défaut). Avant le partitionnement, elle affiche les besoins matériels. |
 | **Assistant du premier démarrage** | Il vérifie la RAM et peut créer un fichier d'échange (swap). Il installe ensuite SteamCMD, télécharge le serveur ARK et configure le panneau. |
-| **Panneau web** (port 8090) | Permet de régler tous les paramètres du jeu, les mods, la carte et les ports. Il démarre, arrête et met à jour le serveur. Il comprend aussi une console RCON et les journaux. |
+| **Panneau web** (port 9090) | Permet de régler tous les paramètres du jeu, les mods, la carte et les ports. Il démarre, arrête et met à jour le serveur. Il comprend aussi une console RCON et les journaux. |
 | **install.sh** | Installe la même chose sur une Debian 13 déjà en place. Relancé, il met à jour une installation existante. |
 
 ---
@@ -97,10 +97,10 @@ Pour réunir PC, Xbox et PS5, il faut le remaster **ARK: Survival Ascended** (le
 
 ## 4. Créer la clé USB
 
-1. Récupérez `mcie-ark-server-manager-1.0.3-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
+1. Récupérez `mcie-ark-server-manager-1.0.4-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
 2. Copiez-le sur une clé USB de 2 Go ou plus. **Le contenu de la clé sera effacé.**
    - Sous Windows : [Rufus](https://rufus.ie), en mode **DD** si Rufus le demande, ou balenaEtcher.
-   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.3-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - Sous Linux : `sudo dd if=mcie-ark-server-manager-1.0.4-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. Démarrez le serveur sur la clé (touche F12, F11, F8 ou Échap selon la carte mère). L'ISO démarre en BIOS comme en UEFI.
 
 ---
@@ -138,7 +138,7 @@ Le serveur ARK démarre ensuite tout seul. Le premier lancement prend 2 à 5 min
 
 ## 7. Le panneau web
 
-Ouvrez `http://<adresse-du-serveur>:8090` et connectez-vous avec l'utilisateur `admin`.
+Ouvrez `http://<adresse-du-serveur>:9090` et connectez-vous avec l'utilisateur `admin`.
 
 | Onglet | Contenu |
 |---|---|
@@ -172,7 +172,7 @@ Ouvrez `http://<adresse-du-serveur>:8090` et connectez-vous avec l'utilisateur `
 | 7778 | UDP | Jeu (port de jeu + 1) | ✅ Oui |
 | 27015 | UDP | Liste des serveurs Steam | ✅ Oui |
 | 27020 | TCP | RCON | ❌ Non, réseau local uniquement |
-| 8090 | TCP | Panneau web | ❌ Non, réseau local ou VPN uniquement |
+| 9090 | TCP | Panneau web | ❌ Non, réseau local ou VPN uniquement |
 
 Donnez une **adresse IP fixe** au serveur (bail DHCP réservé). Si un routeur se trouve derrière la box (double NAT), redirigez les ports sur la box **et** sur le routeur.
 
@@ -182,9 +182,9 @@ Pour rejoindre le serveur depuis le jeu : *Rejoindre ARK* → filtre *Non offici
 
 ## 9. Installer sans l'ISO / construire l'ISO
 
-**Sur une Debian 13 existante** (fichier `telechargements/mcie-ark-server-manager-1.0.3-debian13.zip` du dépôt ou de la Release) :
+**Sur une Debian 13 existante** (fichier `telechargements/mcie-ark-server-manager-1.0.4-debian13.zip` du dépôt ou de la Release) :
 ```bash
-unzip mcie-ark-server-manager-1.0.3-debian13.zip && cd mcie-ark-server-manager-1.0.3
+unzip mcie-ark-server-manager-1.0.4-debian13.zip && cd mcie-ark-server-manager-1.0.4
 sudo sh install.sh --with-ark --players 30 --map TheIsland --start
 ```
 Relancer `sudo sh install.sh` plus tard **met à jour** le panneau. La configuration, les mots de passe et les sauvegardes sont conservés.
