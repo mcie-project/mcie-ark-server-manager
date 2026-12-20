@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.0.7
+- Correction du « délai dépassé » à la connexion : avant chaque démarrage (--prepare-start), le serveur attend que la machine ait son adresse IP, sa passerelle et un DNS qui répond (jusqu'à 2 minutes). Au démarrage de la machine, ARK pouvait démarrer avant le réseau : adresse d'écoute (MultiHome) absente ou fausse et connexion à Steam échouée.
+- steamclient.so vérifié et réparé avant chaque démarrage (~/.steam/sdk64 et ~/.steam/sdk32). Sans ce fichier, « SteamAPI_Init() failed » : le serveur tourne mais refuse les joueurs.
+- Tableau de bord : nouvelle zone « Connexion des joueurs » (adresse locale, ports 7777, 7778 et 27015/UDP réellement à l'écoute, erreurs Steam / port occupé relevées dans le journal). En console : `sudo mcie-diagnostic-ark`.
+- Installation : la carte réseau à adresse fixe passe de « allow-hotplug » à « auto » (le démarrage attend le réseau) ; si un pare-feu ufw ou firewalld est actif, les ports du jeu sont ouverts ; service du jeu : délai de démarrage porté à 5 minutes.
+- Assistant du premier démarrage : la configuration réseau saisie utilise « auto ».
+
 ## 1.0.6
 - ISO : configuration réseau manuelle obligatoire pendant l'installation (adresse IP fixe, masque, passerelle et DNS demandés ; DHCP désactivé). Un serveur de jeu garde ainsi toujours la même adresse pour les redirections de ports.
 - Premier démarrage : l'assistant affiche la configuration réseau (carte, adresse, passerelle, DNS) et permet de la modifier ; sans Internet, il propose « Modifier la configuration réseau ».

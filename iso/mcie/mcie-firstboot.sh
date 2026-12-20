@@ -113,7 +113,7 @@ source /etc/network/interfaces.d/*
 auto lo
 iface lo inet loopback
 
-allow-hotplug $i
+auto $i
 iface $i inet static
 	address $ip/$pfx
 	gateway $g
