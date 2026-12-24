@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 2.0.0
+- Dépôt simplifié : moins de fichiers (README unique, plus de doublons .txt ni de zips dans le dépôt) ; la documentation HTML/PDF, les zips et l'ISO sont fabriqués par GitHub Actions (workflow unique « Release ») et joints à la Release. Les anciennes versions restent disponibles : historique, étiquettes v1.x et Releases conservés.
+- Publication corrigée : un seul script publier-github.bat / .sh pour les quatre projets ; chaque zip est publié dans SON dépôt, reconnu d'après le contenu du zip (avant, des scripts de même nom pouvaient se remplacer dans Téléchargements et tout envoyer vers ARK Server Manager). Le script rétablit l'historique des anciennes versions s'il avait été retiré. Fichier .bat avec fins de ligne Windows (CRLF).
+- Reprend toutes les corrections de la 1.0.7 (réglages conservés au redémarrage, personnages enregistrés avant chaque arrêt, message Steam corrigé, réseau local, clavier identique à chaque démarrage).
+
 ## 1.0.7
 - Message Steam au démarrage corrigé (« [S_API FAIL] SteamAPI_Init() failed », « steamclient.so » introuvable) : avant chaque démarrage, steam_appid.txt (346110) est créé et ~/.steam/sdk64 et sdk32 pointent vers le steamclient.so de SteamCMD ; le serveur s'authentifie correctement auprès de Steam (liste des serveurs, LAN, identité des joueurs).
 - Réglages conservés : le panneau garde une copie de référence de GameUserSettings.ini et Game.ini (/var/lib/mcie-ark/config) et la réapplique avant CHAQUE démarrage (ExecStartPre), quel que soit le moyen de redémarrage (panneau, portail, systemctl, extinction). ARK réécrivait ses fichiers en s'arrêtant, ce qui remettait des valeurs par défaut.

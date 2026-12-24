@@ -14,7 +14,7 @@
 set -euo pipefail
 
 PRODUCT="MCIE ARK Server Manager"
-VERSION="1.0.7"
+VERSION="2.0.0"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-ark-server-manager
 CONF_DIR=/etc/mcie-ark
