@@ -1,11 +1,11 @@
 # Historique des versions
 
 ## 1.0.7
-- Correction du « délai dépassé » à la connexion : avant chaque démarrage (--prepare-start), le serveur attend que la machine ait son adresse IP, sa passerelle et un DNS qui répond (jusqu'à 2 minutes). Au démarrage de la machine, ARK pouvait démarrer avant le réseau : adresse d'écoute (MultiHome) absente ou fausse et connexion à Steam échouée.
-- steamclient.so vérifié et réparé avant chaque démarrage (~/.steam/sdk64 et ~/.steam/sdk32). Sans ce fichier, « SteamAPI_Init() failed » : le serveur tourne mais refuse les joueurs.
-- Tableau de bord : nouvelle zone « Connexion des joueurs » (adresse locale, ports 7777, 7778 et 27015/UDP réellement à l'écoute, erreurs Steam / port occupé relevées dans le journal). En console : `sudo mcie-diagnostic-ark`.
-- Installation : la carte réseau à adresse fixe passe de « allow-hotplug » à « auto » (le démarrage attend le réseau) ; si un pare-feu ufw ou firewalld est actif, les ports du jeu sont ouverts ; service du jeu : délai de démarrage porté à 5 minutes.
-- Assistant du premier démarrage : la configuration réseau saisie utilise « auto ».
+- Message Steam au démarrage corrigé (« [S_API FAIL] SteamAPI_Init() failed », « steamclient.so » introuvable) : avant chaque démarrage, steam_appid.txt (346110) est créé et ~/.steam/sdk64 et sdk32 pointent vers le steamclient.so de SteamCMD ; le serveur s'authentifie correctement auprès de Steam (liste des serveurs, LAN, identité des joueurs).
+- Réglages conservés : le panneau garde une copie de référence de GameUserSettings.ini et Game.ini (/var/lib/mcie-ark/config) et la réapplique avant CHAQUE démarrage (ExecStartPre), quel que soit le moyen de redémarrage (panneau, portail, systemctl, extinction). ARK réécrivait ses fichiers en s'arrêtant, ce qui remettait des valeurs par défaut.
+- Personnages conservés : avant chaque arrêt, le monde et les personnages sont enregistrés par RCON (saveworld, ExecStop) ; copie de sécurité des sauvegardes (SavedArks) avant chaque démarrage, 5 dernières gardées dans /var/lib/mcie-ark/sauvegardes-monde. Sauvegarde automatique toutes les 10 minutes pour les nouvelles installations.
+- Réseau local : l'adresse d'écoute (MultiHome) n'est plus imposée, ce qui empêchait le serveur d'apparaître dans l'onglet LAN du jeu ; elle reste réglable dans l'onglet Lancement. Nouvelle ligne « Réseau local (LAN) » dans le tableau de bord : adresse à utiliser et ports ; fichier ports.json lu par le portail du Volume 1.
+- Clavier identique à chaque démarrage : la disposition choisie à l'installation de l'ISO (AZERTY français par défaut) est réappliquée par le service mcie-clavier sur toutes les consoles, et enregistrée dans l'initramfs ; elle ne revient plus en QWERTY.
 
 ## 1.0.6
 - ISO : configuration réseau manuelle obligatoire pendant l'installation (adresse IP fixe, masque, passerelle et DNS demandés ; DHCP désactivé). Un serveur de jeu garde ainsi toujours la même adresse pour les redirections de ports.

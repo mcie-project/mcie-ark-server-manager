@@ -1,21 +1,20 @@
-# MCIE ARK Server Manager 1.0.7 pour Debian 13
+## MCIE ARK Server Manager 1.0.7 pour Debian 13
 
-Mise à jour corrective : **« délai dépassé » à la connexion des joueurs**, en local comme depuis Internet.
+**Nouveau en 1.0.7** : le message Steam au démarrage est corrigé ; les réglages du panneau ne reviennent plus aux valeurs par défaut au redémarrage (copie de référence réappliquée avant chaque démarrage, même après un arrêt par le portail ou une extinction) ; le monde et les personnages sont enregistrés avant chaque arrêt (plus de nouveau personnage à chaque partie) ; le serveur réapparaît dans l'onglet réseau local (LAN) du jeu ; le clavier reste le même à chaque démarrage. Les versions précédentes restent disponibles dans les Releases.
 
-## Nouveautés
+Serveur dédié **ARK: Survival Evolved** sous Debian 13 : ISO d'installation avec la solution intégrée, applications et documentation.
 
-- Correction du « délai dépassé » à la connexion : avant chaque démarrage (--prepare-start), le serveur attend que la machine ait son adresse IP, sa passerelle et un DNS qui répond (jusqu'à 2 minutes). Au démarrage de la machine, ARK pouvait démarrer avant le réseau : adresse d'écoute (MultiHome) absente ou fausse et connexion à Steam échouée.
-- steamclient.so vérifié et réparé avant chaque démarrage (~/.steam/sdk64 et ~/.steam/sdk32). Sans ce fichier, « SteamAPI_Init() failed » : le serveur tourne mais refuse les joueurs.
-- Tableau de bord : nouvelle zone « Connexion des joueurs » (adresse locale, ports 7777, 7778 et 27015/UDP réellement à l'écoute, erreurs Steam / port occupé relevées dans le journal). En console : `sudo mcie-diagnostic-ark`.
-- Installation : la carte réseau à adresse fixe passe de « allow-hotplug » à « auto » (le démarrage attend le réseau) ; si un pare-feu ufw ou firewalld est actif, les ports du jeu sont ouverts ; service du jeu : délai de démarrage porté à 5 minutes.
-- Assistant du premier démarrage : la configuration réseau saisie utilise « auto ».
+| Fichier | Contenu |
+|---|---|
+| 💿 `mcie-ark-server-manager-1.0.7-debian13-amd64.iso` | **ISO d'installation** : Debian 13 + la solution (calcul de la RAM dans l'installeur, assistant du premier démarrage, panneau web) |
+| `mcie-ark-server-manager-1.0.7-debian13-amd64.iso.sha256` | somme de contrôle de l'ISO |
+| 📦 `mcie-ark-server-manager-1.0.7-debian13.zip` | l'application pour une Debian 13 existante : `sudo sh install.sh` |
+| 📘 `mcie-ark-server-manager-1.0.7-debian13-documentation-pdf-html.zip` | le guide en Markdown, HTML et PDF |
+| 🧰 `mcie-ark-server-manager-iso-kit-1.0.7-debian13.zip` | le kit pour construire l'ISO soi-même |
+| `SHA256SUMS` | sommes de contrôle des zips |
 
-## Mettre à jour une installation existante
+**Installation :** copiez l'ISO sur une clé USB (Rufus en mode DD ou `dd`), démarrez dessus et suivez les écrans. Panneau web : `http://IP:9090` (utilisateur `admin`).
 
-Sur le serveur, depuis le dossier de la nouvelle version :
+**RAM :** 30 joueurs sur The Island : **8,5 Go minimum** pour lancer le jeu, **16 Go conseillés**.
+**Plateformes :** PC Steam et PC Epic Games (cross-play). Xbox, PlayStation et Switch ne peuvent pas rejoindre un serveur ARK: Survival Evolved sous Linux.
 
-```
-sudo sh install.sh
-```
-
-La configuration, les mots de passe et les sauvegardes sont conservés. Redémarrez ensuite la machine (ou les serveurs de jeu), puis regardez la zone « Connexion des joueurs » du tableau de bord.

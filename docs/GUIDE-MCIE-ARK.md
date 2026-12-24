@@ -228,13 +228,19 @@ sudo -u ark MCIE_ARK_CONF=/etc/mcie-ark/panel.json MCIE_ARK_DATA=/var/lib/mcie-a
 | Les joueurs Epic ne voient pas le serveur | Activez « Cross-play PC Steam + Epic » et retirez tous les mods. |
 | Mise à jour d'ARK | Bouton « Mettre à jour » du tableau de bord, serveur arrêté. Le suivi se fait dans l'onglet Journaux. |
 
+### Réglages, personnages, réseau local et clavier (version 1.0.7)
+
+- **Les réglages reviennent aux valeurs par défaut ?** Depuis la 1.0.7, ce que vous enregistrez dans le panneau est gardé dans une copie de référence (`/var/lib/mcie-ark/config`) et réappliqué avant chaque démarrage. Modifiez donc les réglages **dans le panneau** (onglets ou « Fichiers INI »), pas directement dans les fichiers du serveur.
+- **Un nouveau personnage à chaque partie ?** Le monde et les personnages sont maintenant enregistrés avant chaque arrêt (RCON `saveworld`). Le RCON doit rester activé (onglet Lancement) avec un mot de passe admin. Ne changez pas la carte ni le « Dossier de sauvegarde » : ce serait une autre partie. Copies de sécurité : `/var/lib/mcie-ark/sauvegardes-monde`.
+- **Serveur absent de l'onglet LAN ?** Laissez « Adresse IP d'écoute » vide (onglet Lancement), cochez « Afficher les serveurs vides » dans ARK, ou ouvrez la console (Tab) et tapez `open IP_DU_SERVEUR:7777`. L'adresse exacte est affichée dans le tableau de bord, ligne « Réseau local (LAN) ».
+- **Clavier en QWERTY après un redémarrage ?** Le service `mcie-clavier` réapplique la disposition choisie à chaque démarrage. Pour la changer : `sudo dpkg-reconfigure keyboard-configuration` puis `sudo systemctl restart mcie-clavier`. Les touches **dans le jeu** sont enregistrées sur le PC de chaque joueur, pas sur le serveur.
+- **Message Steam au démarrage** (`SteamAPI_Init() failed`, `steamclient.so`) : corrigé automatiquement avant chaque démarrage (fichier `steam_appid.txt` et lien `~/.steam/sdk64/steamclient.so`). S'il revient, lancez « Mettre à jour ARK » dans le tableau de bord pour réinstaller SteamCMD et le serveur.
+
 ## 12. Le serveur n'apparaît pas, apparaît en double ou « délai dépassé » en ligne
 
 **Le nom ou le nombre de joueurs n'est pas celui du panneau.** Utilisez **« Enregistrer et redémarrer »**. Si vous cliquez seulement sur « Enregistrer » pendant que le serveur tourne, les réglages sont appliqués au **prochain démarrage**. Depuis la version de décembre 2026, le panneau les réapplique automatiquement juste avant chaque démarrage, et passe le nom (SessionName) et le nombre de joueurs (MaxPlayers) sur la ligne de commande, car ARK réécrit ses fichiers en s'arrêtant.
 
-**Le serveur apparaît deux fois dans la liste LAN.** Le panneau fixe maintenant l'adresse d'écoute (MultiHome) sur l'adresse principale de la machine. Mettez à jour, puis redémarrez le serveur. Une seule entrée doit rester.
-
-**« Délai dépassé », même sur le réseau local : regardez d'abord le diagnostic.** Dans le panneau, ouvrez *Tableau de bord › Connexion des joueurs*. En console, tapez `sudo mcie-diagnostic-ark`. Le diagnostic indique si les ports 7777, 7778 et 27015/UDP sont réellement à l'écoute et relève les erreurs du journal (Steam, port occupé). Ports fermés alors que le serveur est en marche : ARK charge encore la carte (5 à 15 minutes). Erreur Steam : redémarrez le serveur. Depuis la version 1.0.7, il attend le réseau et répare steamclient.so avant chaque démarrage.
+**Le serveur n'apparaît pas ou apparaît deux fois dans la liste LAN.** Depuis la 1.0.7, l'adresse d'écoute n'est plus imposée : laissez « Adresse IP d'écoute » vide dans l'onglet Lancement pour que le serveur soit visible dans l'onglet LAN. Seulement si la machine a plusieurs cartes réseau et que le serveur apparaît en double, indiquez-y l'adresse locale affichée dans le tableau de bord, puis redémarrez.
 
 **« Délai dépassé » en se connectant en ligne.** Dans presque tous les cas, le problème vient du réseau, pas du serveur :
 
